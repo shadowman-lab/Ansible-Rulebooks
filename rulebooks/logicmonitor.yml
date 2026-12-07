@@ -9,7 +9,7 @@
 
   rules:
     - name: High CPU Usage Detected
-      condition: event.payload.datasource == "CPU / Memory" and event.payload.datapoint == "1MinLoadPerCoreAvg" and event.payload.status == "active"
+      condition: event.payload.datasource == "CPU / Memory" and event.payload.datapoint == "CPUBusyPercent" and event.payload.status == "active"
       action:
         run_workflow_template:
           name: "Automated Response High CPU EDA"

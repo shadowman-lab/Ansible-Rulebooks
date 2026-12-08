@@ -24,7 +24,7 @@
         event.payload.eventData['event.description'] is search("Minimum process count not met for the rule: HTTPD Host Monitor") or event.payload.eventData['event.description'] is search("Minimum process count not met for the rule: IIS Host Monitor")
       action:
         run_workflow_template:
-          name: "Ansible AI Response"
+          name: "Ansible AI Response with RH AI Playbook"
           organization: "Infrastructure"
           job_args:
             extra_vars:

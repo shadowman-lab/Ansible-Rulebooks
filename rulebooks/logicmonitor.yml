@@ -28,6 +28,17 @@
             extra_vars:
               vm_name: "{{ event.payload.host }}"
 
+    - name: AO flow - Disk Usage Alert
+      condition: event.payload.datasource == "Filesystems" and event.payload.datapoint == "PercentUsed" and event.payload.status == "active"
+      action:
+        run_job_template:
+          name: "EDA Automated Response Automation Orchestrator"
+          organization: Infrastructure
+          job_args:
+            extra_vars:
+              vm_name: "{{ event.payload.host }}"
+              ao_webhook_path: "{{ ao_webhook_path_disk }}"
+
     - name: SSL Certificate Set to Expire
       condition: event.payload.datasource == "SSL Certificates-HTTPS" and event.payload.datapoint == "DaysRemaining" and event.payload.status == "active"
       action:

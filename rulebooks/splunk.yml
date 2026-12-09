@@ -34,8 +34,8 @@
             extra_vars:
               vm_name: "{{ event.payload.results.host }}"
 
-    - name: A Cisco IOS Down Interface has been detected
-      condition: event.payload.results.eventtype == "cisco_ios cisco_ios-ios cisco_ios-port_down"
+    - name: A Cisco Down Interface has been detected
+      condition: event.payload.results.eventtype == "cisco_ios cisco_ios-ios cisco_ios-port_down" and event.payload.results.host is not search("[.]netlab[.]shadowman[.]dev$")
       action:
         run_job_template:
           name: "Network Interface Remediation"
@@ -46,7 +46,7 @@
               device: "{{ event.payload.results.dvc }}"
 
     - name: An Arista Down Interface has been detected
-      condition: event.payload.results.sourcetype == "arista_switch_log" and event.payload.results.facility == "LINEPROTO" and event.payload.results.msg == "UPDOWN" and event.payload.results.action == "down"
+      condition: event.payload.results.sourcetype == "arista_switch_log" and event.payload.results.facility == "LINEPROTO" and event.payload.results.msg == "UPDOWN" and event.payload.results.action == "down" and event.payload.results.host is not search("[.]netlab[.]shadowman[.]dev$")
       throttle:
         once_within: 2 minutes
         group_by_attributes:

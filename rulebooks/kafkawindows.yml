@@ -49,3 +49,21 @@
     #           vm_name: "{{ event.body.winlog.computer_name }}"
     #           message: "{{ event.body.message }}"
     #           event_id: "{{ event.body.winlog.event_id }}"
+
+  # https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4663
+    - name: Website was modified
+      condition: >
+        event.body.winlog.event_id == "4663" and
+        event.body.winlog.event_data.ObjectName is search("index.html", ignorecase=true)
+      throttle:
+        once_within: 2 minutes
+        group_by_attributes:
+          - event.body.winlog.computer_name
+      action:
+        run_job_template:
+          name: "EDA Web Application"
+          organization: Application Development
+          job_args:
+            extra_vars:
+              vm_name: "{{ event.body.winlog.computer_name }}.ad.shadowman.dev"
+              event_logs: "{{ event.body.message }}"

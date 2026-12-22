@@ -65,5 +65,5 @@
           organization: Application Development
           job_args:
             extra_vars:
-              vm_name: "{{ event.body.winlog.computer_name }}.ad.shadowman.dev"
+              vm_name: "{{ event.body.winlog.computer_name }}"
               event_logs: "{{ event.body.message }}"

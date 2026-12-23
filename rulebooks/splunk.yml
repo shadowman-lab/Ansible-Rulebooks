@@ -1,6 +1,7 @@
 ---
 - name: Listen for events on a webhook from Splunk
   hosts: all
+  execution_strategy: parallel
   sources:
     - name: Listen for alerts from Splunk
       eda.builtin.webhook:

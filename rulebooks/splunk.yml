@@ -34,6 +34,20 @@
             extra_vars:
               vm_name: "{{ event.payload.results.host }}"
 
+    - name: Webhook Event from Splunk for Web Page Modification - Windows
+      condition: event.payload.search_name == "Web Content Modified - Windows"
+      throttle:
+        once_within: 5 minutes
+        group_by_attributes:
+          - event.payload.results.ComputerName
+      action:
+        run_workflow_template:
+          name: "Automated Response Web Drift EDA"
+          organization: "Application Development"
+          job_args:
+            extra_vars:
+              vm_name: "{{ event.payload.results.ComputerName }}"
+
     - name: A Cisco Down Interface has been detected
       condition: event.payload.results.eventtype == "cisco_ios cisco_ios-ios cisco_ios-port_down" and event.payload.results.host is not search("[.]netlab[.]shadowman[.]dev$")
       action:
